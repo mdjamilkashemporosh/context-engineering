@@ -19,6 +19,13 @@ Support Studio is a local AI support workbench for testing how prompt context af
 - Close a conversation to generate a ticket and a short memory note for future conversations.
 - Import an evaluation report, compare both replies, grade them against the same checklist, and download the reviewed report.
 
+## Demo 
+
+<img width="1545" height="884" alt="image" src="https://github.com/user-attachments/assets/62361a86-e561-4c5d-b18d-fcfb36536754" />
+<img width="1545" height="884" alt="image" src="https://github.com/user-attachments/assets/22fafe48-5764-4bd8-8895-f4b631677099" />
+<img width="1545" height="884" alt="image" src="https://github.com/user-attachments/assets/ba4c396c-3c8b-44a2-b7f5-1c38197f90ce" />
+
+
 ## Quick start
 
 Use Node.js 24, npm, Redis with vector search, a running Ollama instance, and a DeepSeek API key. Follow the [backend setup guide](backend/README.md#setup) to start the local services and create `backend/.env`. Use a disposable Redis instance because seeding replaces the application's account, ticket, memory, and help article data.
