@@ -1,0 +1,79 @@
+# Context Engineering · Support Studio
+
+Support Studio is a local AI support workbench for testing how prompt context affects answer quality, token usage, and latency. It uses fictional customers, tickets, invoices, and help articles so you can compare two context strategies against the same support questions.
+
+## Table of contents
+
+- [What you can do](#what-you-can-do)
+- [Quick start](#quick-start)
+- [How it works](#how-it-works)
+- [Evaluate answers](#evaluate-answers)
+- [Project guides](#project-guides)
+- [Contributing](#contributing)
+- [License](#license)
+
+## What you can do
+
+- Chat as a seeded customer and inspect the detected intent, token usage, and response latency.
+- Compare **assembled** context, which selects and budgets relevant information, with **baseline** context, which gives the model a broader set of records and articles.
+- Close a conversation to generate a ticket and a short memory note for future conversations.
+- Import an evaluation report, compare both replies, grade them against the same checklist, and download the reviewed report.
+
+## Quick start
+
+Use Node.js 24, npm, Redis with vector search, a running Ollama instance, and a DeepSeek API key. Follow the [backend setup guide](backend/README.md#setup) to start the local services and create `backend/.env`. Use a disposable Redis instance because seeding replaces the application's account, ticket, memory, and help article data.
+
+From the repository root, install dependencies and start the API:
+
+```sh
+cd backend
+npm ci
+npm run seed
+npm run dev
+```
+
+From the repository root in a second terminal, start the UI:
+
+```sh
+cd frontend
+npm ci
+npm run dev -- --port 3001
+```
+
+Open [Support Studio](http://localhost:3001), select a customer in **Session settings**, and send a message. For a first comparison, ask “Do I still owe anything for invoice INV-1042?” as Aisha Rahman in two fresh conversations, one per mode.
+
+## How it works
+
+```mermaid
+flowchart LR
+    UI[Next.js workspace] --> API[Express API]
+    API --> Graph[LangGraph workflow]
+    Graph --> Redis[(Redis records and vector search)]
+    Graph --> Ollama[Ollama query embeddings]
+    Graph --> Model[DeepSeek classification and replies]
+```
+
+The graph classifies the incoming message, then loads the account, tickets, help articles, and customer memories in parallel. Both modes use the same reply model. The assembled mode filters records and applies an approximate per-section token budget. The baseline mode includes more records and the full account object. Both include up to six recent conversation turns.
+
+## Evaluate answers
+
+With the seeded API running, run `npm run eval` from `backend/`. The runner sends the same 12 questions to both modes using fresh sessions and saves the replies, metrics, and grading criteria in `backend/eval/results/`.
+
+Open **Evaluation** in the UI and import the report. Grade both replies against the checklist before comparing pass rates. Compare quality with input tokens and latency to see whether assembled context improves answers, reduces prompt size, or does both. [Evaluation guide](backend/eval/README.md)
+
+## Project guides
+
+| Guide | Covers |
+| --- | --- |
+| [Frontend](frontend/README.md) | Start the workspace, use chat and Evaluation, and check the frontend build. |
+| [Backend](backend/README.md) | Configure local services, seed data, run the API, and inspect routes and metrics. |
+| [Evaluation](backend/eval/README.md) | Run the benchmark, grade answers, and interpret the results. |
+| [Security](SECURITY.md) | Report a vulnerability privately and understand the local development boundary. |
+
+## Contributing
+
+See the [contribution guide](CONTRIBUTING.md) for development checks and pull requests. The [code of conduct](CODE_OF_CONDUCT.md) applies to project discussions and contributions.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

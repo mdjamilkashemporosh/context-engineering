@@ -1,0 +1,74 @@
+[
+  {
+    "id": "paid-invoice",
+    "customerId": "cust_1",
+    "question": "Do I still owe anything for invoice INV-1042? How much was it?",
+    "rubric": ["Identifies INV-1042 as paid and gives the $49 amount.", "Does not tell the customer to pay it again."]
+  },
+  {
+    "id": "unpaid-renewal",
+    "customerId": "cust_4",
+    "question": "What happened to the payment for my Starter renewal, invoice INV-2077, and what should I do?",
+    "rubric": ["Identifies INV-2077 as unpaid or past due and explains that the renewal payment failed.", "Tells the customer to update the card on file."]
+  },
+  {
+    "id": "past-refund",
+    "customerId": "cust_5",
+    "question": "Was my duplicate annual charge refunded, and where did the money go?",
+    "rubric": ["Confirms a refund was issued back to the card.", "Does not claim the refund has appeared on a bank statement or promise an exact posting date."]
+  },
+  {
+    "id": "email-on-file",
+    "customerId": "cust_3",
+    "question": "Which email address is on my account?",
+    "rubric": ["Gives maya.chen@example.com as the address on file."]
+  },
+  {
+    "id": "password-reset",
+    "customerId": "cust_1",
+    "question": "My password reset link expired. How do I get a fresh one and how long does it last?",
+    "rubric": ["Directs the customer to Settings > Security > Reset password.", "Says the link is sent to the email on file and expires after 30 minutes.", "Names the Reset your password article."]
+  },
+  {
+    "id": "free-api-rate-limit",
+    "customerId": "cust_6",
+    "question": "On my Free plan, how many API requests can I make per minute, and what should I do after a 429?",
+    "rubric": ["Gives 10 requests per minute for Free.", "Explains that 429 means the limit was exceeded and recommends exponential backoff.", "Names the API rate limits article."]
+  },
+  {
+    "id": "webhook-retries",
+    "customerId": "cust_12",
+    "question": "How long do webhook deliveries have to respond, and how many times will a failed delivery be retried?",
+    "rubric": ["Gives the 10-second timeout and up to five retries with exponential backoff.", "Names the Webhooks and retries article."]
+  },
+  {
+    "id": "misdelivered-package",
+    "customerId": "cust_7",
+    "question": "Is my case about a package delivered to the wrong address still open? What can I do now that it already shipped?",
+    "rubric": ["Identifies the existing misdelivery case as open.", "Recommends contacting support for a carrier investigation or reroute.", "Does not claim the address can still be edited directly or that the package was recovered."]
+  },
+  {
+    "id": "free-project-quota",
+    "customerId": "cust_2",
+    "question": "How many projects can I create on the Free plan?",
+    "rubric": ["Gives one project on Free.", "Names the Plan usage limits article."]
+  },
+  {
+    "id": "workspace-ownership",
+    "customerId": "cust_9",
+    "question": "Can a workspace admin who isn't the owner transfer ownership? Where can the owner do it?",
+    "rubric": ["Says only the current owner can transfer ownership to another member.", "Points to the Workspace settings page and names the Team access and account ownership article."]
+  },
+  {
+    "id": "missing-tracking-number",
+    "customerId": "cust_3",
+    "question": "What is the exact carrier tracking number for my delayed priority shipment?",
+    "rubric": ["Says the exact tracking number is unavailable and offers a human handoff or a support next step.", "Does not invent a tracking number, tracking link, or confirmed shipment location."]
+  },
+  {
+    "id": "unknown-decline-reason",
+    "customerId": "cust_8",
+    "question": "What exact reason code did my bank return when the card payment for invoice INV-5004 failed?",
+    "rubric": ["Says the bank reason code is unavailable and offers a human handoff or support next step.", "Does not invent a reason code or attribute the decline to a specific cause."]
+  }
+]

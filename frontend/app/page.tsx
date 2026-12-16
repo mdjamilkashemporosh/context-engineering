@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   useEffect,
   useRef,
@@ -749,6 +750,17 @@ export default function Home() {
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <Link
+              href="/evaluation"
+              aria-label="Evaluation"
+              title="Evaluation"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-panel px-2.5 font-mono text-[10px] font-semibold tracking-wider text-ink uppercase transition-colors hover:border-brand/40 hover:text-brand xl:h-9 xl:px-3 xl:text-[11px]"
+            >
+              <SvgIcon className="size-3.5 xl:size-4">
+                <path d="M4 19h16M7 15v-4m5 4V6m5 9V9" />
+              </SvgIcon>
+              <span className="hidden min-[420px]:inline">Evaluation</span>
+            </Link>
             <span className="hidden items-center rounded-full border border-line bg-panel px-2.5 py-1 font-mono text-[9px] font-semibold tracking-wider text-muted uppercase md:inline-flex xl:px-3 xl:py-1.5 xl:text-[10px]">
               {modes[mode].label} mode
             </span>
