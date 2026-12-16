@@ -422,9 +422,9 @@ export default function Home() {
         : "Checking";
   const connectionDot =
     connection === "connected"
-      ? "bg-brand shadow-[0_0_8px_rgba(201,255,77,0.8)]"
+      ? "bg-brand shadow-[0_0_8px] shadow-brand/80"
       : connection === "offline"
-        ? "bg-plum shadow-[0_0_8px_rgba(255,107,129,0.8)]"
+        ? "bg-plum shadow-[0_0_8px] shadow-plum/80"
         : "animate-pulse bg-muted";
   const connectionPill =
     connection === "connected"
@@ -468,7 +468,7 @@ export default function Home() {
             aria-label="New conversation"
             onClick={newConversation}
             disabled={busy}
-            className="flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-brand px-3 text-sm font-bold text-[#0a0b08] transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40 xl:h-11 xl:px-4 xl:text-[15px] 2xl:h-12"
+            className="flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-brand px-3 text-sm font-bold text-canvas transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-40 xl:h-11 xl:px-4 xl:text-[15px] 2xl:h-12"
           >
             <PlusIcon className="size-4 xl:size-5" />
             New conversation
@@ -546,7 +546,7 @@ export default function Home() {
                     checked={mode === value}
                     onChange={() => setMode(value)}
                   />
-                  <span className="block cursor-pointer rounded-md px-2 py-1.5 text-center font-mono text-[10px] font-bold tracking-wider uppercase text-muted transition-colors hover:text-ink peer-checked:bg-brand peer-checked:text-[#0a0b08] peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40 xl:py-2 xl:text-xs">
+                  <span className="block cursor-pointer rounded-md px-2 py-1.5 text-center font-mono text-[10px] font-bold tracking-wider uppercase text-muted transition-colors hover:text-ink peer-checked:bg-brand peer-checked:text-canvas peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40 xl:py-2 xl:text-xs">
                     {modes[value].label}
                   </span>
                 </label>
@@ -840,7 +840,7 @@ export default function Home() {
                 <div className="rounded-xl border border-brand/30 bg-panel p-4 sm:p-5 xl:p-6 2xl:p-7">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-2">
-                      <span className="grid size-6 shrink-0 place-items-center rounded-md bg-brand text-[#0a0b08] xl:size-7">
+                      <span className="grid size-6 shrink-0 place-items-center rounded-md bg-brand text-canvas xl:size-7">
                         <CheckIcon className="size-3.5 xl:size-4" />
                       </span>
                       <h3 className="min-w-0 break-words text-sm font-bold text-ink xl:text-base 2xl:text-lg">
@@ -900,7 +900,7 @@ export default function Home() {
                     >
                       <span
                         aria-hidden="true"
-                        className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand text-[#0a0b08] xl:size-12 2xl:size-14"
+                        className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand text-canvas xl:size-12 2xl:size-14"
                       >
                         <PromptIcon name={icon} className="size-5 xl:size-6" />
                       </span>
@@ -943,7 +943,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={newConversation}
-                  className="shrink-0 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-[#0a0b08] transition hover:bg-brand-dark xl:px-5 xl:py-2.5 xl:text-base"
+                  className="shrink-0 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-canvas transition hover:bg-brand-hover xl:px-5 xl:py-2.5 xl:text-base"
                 >
                   Start a new conversation
                 </button>
@@ -1005,7 +1005,7 @@ export default function Home() {
                       aria-label="Send message"
                       className={`grid size-9 shrink-0 place-items-center rounded-lg transition xl:size-10 2xl:size-11 ${
                         canSend
-                          ? "bg-brand text-[#0a0b08] hover:bg-brand-dark"
+                          ? "bg-brand text-canvas hover:bg-brand-hover"
                           : "border border-line bg-panel-2 text-muted"
                       }`}
                     >
@@ -1036,7 +1036,7 @@ function Message({
   if (user) {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-xl bg-brand px-4 py-2.5 text-sm leading-relaxed font-medium text-[#0a0b08] wrap-anywhere whitespace-pre-wrap xl:max-w-[80%] xl:px-5 xl:py-3 xl:text-[15px] 2xl:px-6 2xl:py-3.5 2xl:text-base">
+        <div className="max-w-[85%] rounded-xl bg-brand px-4 py-2.5 text-sm leading-relaxed font-medium text-canvas wrap-anywhere whitespace-pre-wrap xl:max-w-[80%] xl:px-5 xl:py-3 xl:text-[15px] 2xl:px-6 2xl:py-3.5 2xl:text-base">
           {children}
         </div>
       </div>
@@ -1045,7 +1045,7 @@ function Message({
 
   return (
     <div className="flex min-w-0 items-start gap-3 xl:gap-4">
-      <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-brand text-[#0a0b08] xl:size-8 2xl:size-9">
+      <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-brand text-canvas xl:size-8 2xl:size-9">
         <ChatIcon className="size-3.5 xl:size-4" />
       </span>
       <div className="min-w-0 max-w-[88%] rounded-xl border border-line bg-panel px-4 py-3 text-sm leading-relaxed text-ink wrap-anywhere whitespace-pre-wrap sm:max-w-[85%] xl:max-w-[82%] xl:px-5 xl:py-4 xl:text-[15px] 2xl:px-6 2xl:py-5 2xl:text-base">
@@ -1059,7 +1059,7 @@ function BrandMark({ className }: { className: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`grid shrink-0 place-items-center rounded-lg bg-brand text-[#0a0b08] shadow-[0_0_20px_-6px_rgba(201,255,77,0.6)] ${className}`}
+      className={`grid shrink-0 place-items-center rounded-lg bg-brand text-canvas shadow-[0_0_20px_-6px] shadow-brand/60 ${className}`}
     >
       <ChatIcon className="size-[56%]" />
     </span>

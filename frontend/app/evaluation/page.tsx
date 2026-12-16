@@ -198,7 +198,7 @@ export default function EvaluationPage() {
               <div className="flex flex-wrap items-center gap-2">
                 {hasEdits && <p role="status" className="text-xs text-amber">Undownloaded edits</p>}
                 <button type="button" disabled={importing} onClick={() => fileInput.current?.click()} className="rounded-lg border border-line bg-panel px-3 py-2 text-sm font-semibold hover:border-brand/40 disabled:opacity-60">{importLabel}</button>
-                <button type="button" onClick={downloadReport} className="rounded-lg bg-brand px-3 py-2 text-sm font-bold text-canvas hover:bg-brand-dark">Download report</button>
+                <button type="button" onClick={downloadReport} className="rounded-lg bg-brand px-3 py-2 text-sm font-bold text-canvas hover:bg-brand-hover">Download report</button>
               </div>
             )}
           </div>
@@ -276,7 +276,7 @@ export default function EvaluationPage() {
             <div className="mx-auto mt-8 max-w-xl rounded-xl border border-line bg-panel px-6 py-10 text-center sm:mt-14">
               <h2 className="text-xl font-bold">Import an evaluation report</h2>
               <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">Run <code className="font-mono text-ink">npm run eval</code> in <code className="font-mono text-ink">backend/</code> and select the JSON file from <code className="font-mono text-ink">eval/results/</code>.</p>
-              <button type="button" disabled={importing} onClick={() => fileInput.current?.click()} className="mt-5 rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-canvas hover:bg-brand-dark disabled:opacity-60">{importLabel}</button>
+              <button type="button" disabled={importing} onClick={() => fileInput.current?.click()} className="mt-5 rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-canvas hover:bg-brand-hover disabled:opacity-60">{importLabel}</button>
             </div>
           )}
         </div>

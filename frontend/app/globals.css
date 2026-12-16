@@ -7,17 +7,17 @@
     --font-mono:
         ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
         "Liberation Mono", monospace;
-    --color-canvas: #090a07;
-    --color-sidebar: #0c0e09;
-    --color-panel: #10130b;
-    --color-panel-2: #161a10;
-    --color-ink: #eef1e5;
-    --color-muted: #8b927b;
-    --color-line: #23271b;
-    --color-brand: #c9ff4d;
-    --color-brand-dark: #d8ff7c;
-    --color-tint: #1a2010;
-    --color-amber: #ffb84d;
+    --color-canvas: #0b1418;
+    --color-sidebar: #0d181e;
+    --color-panel: #111e25;
+    --color-panel-2: #182831;
+    --color-ink: #edf6f8;
+    --color-muted: #a2b6bf;
+    --color-line: #2b414a;
+    --color-brand: #5eead4;
+    --color-brand-hover: #8af3e3;
+    --color-tint: #153638;
+    --color-amber: #ffd166;
     --color-plum: #ff6b81;
 }
 
@@ -46,7 +46,7 @@
 
     * {
         scrollbar-width: thin;
-        scrollbar-color: #2a3020 transparent;
+        scrollbar-color: var(--color-line) transparent;
     }
 }
 
@@ -54,13 +54,13 @@
     background:
         radial-gradient(
             ellipse 60% 45% at 50% 0%,
-            rgba(201, 255, 77, 0.07),
+            color-mix(in srgb, var(--color-brand) 11%, transparent),
             transparent 70%
         ),
         radial-gradient(
             ellipse 40% 40% at 85% 20%,
-            rgba(201, 255, 77, 0.04),
+            color-mix(in srgb, var(--color-brand) 6%, transparent),
             transparent 70%
         ),
-        #090a07;
+        var(--color-canvas);
 }
