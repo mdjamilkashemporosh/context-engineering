@@ -1,6 +1,8 @@
 {
   "name": "frontend",
   "version": "0.1.0",
+  "description": "Context engineering workbench for AI support. Chat, grade answers side by side, and compare token usage and latency.",
+  "author": "mdjamilkashemporosh",
   "private": true,
   "license": "MIT",
   "scripts": {

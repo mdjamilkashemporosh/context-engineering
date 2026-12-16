@@ -1,7 +1,7 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Context engineering API for AI support, with intent-aware retrieval, conversation memory, and paired evaluations.",
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -11,7 +11,7 @@
     "build": "tsc"
   },
   "keywords": [],
-  "author": "",
+  "author": "mdjamilkashemporosh",
   "license": "MIT",
   "type": "commonjs",
   "dependencies": {

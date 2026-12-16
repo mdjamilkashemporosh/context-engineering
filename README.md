@@ -5,6 +5,7 @@ Support Studio is a local AI support workbench for testing how prompt context af
 ## Table of contents
 
 - [What you can do](#what-you-can-do)
+- [Demo](#demo)
 - [Quick start](#quick-start)
 - [How it works](#how-it-works)
 - [Evaluate answers](#evaluate-answers)
@@ -19,7 +20,7 @@ Support Studio is a local AI support workbench for testing how prompt context af
 - Close a conversation to generate a ticket and a short memory note for future conversations.
 - Import an evaluation report, compare both replies, grade them against the same checklist, and download the reviewed report.
 
-## Demo 
+## Demo
 
 <img width="1545" height="884" alt="image" src="https://github.com/user-attachments/assets/62361a86-e561-4c5d-b18d-fcfb36536754" />
 <img width="1545" height="884" alt="image" src="https://github.com/user-attachments/assets/22fafe48-5764-4bd8-8895-f4b631677099" />
