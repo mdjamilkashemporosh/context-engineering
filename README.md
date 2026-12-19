@@ -26,7 +26,6 @@ Support Studio is a local AI support workbench for testing how prompt context af
 <img width="1545" height="884" alt="image" src="https://github.com/user-attachments/assets/22fafe48-5764-4bd8-8895-f4b631677099" />
 <img width="1545" height="884" alt="image" src="https://github.com/user-attachments/assets/ba4c396c-3c8b-44a2-b7f5-1c38197f90ce" />
 
-
 ## Quick start
 
 Use Node.js 24, npm, Redis with vector search, a running Ollama instance, and a DeepSeek API key. Follow the [backend setup guide](backend/README.md#setup) to start the local services and create `backend/.env`. Use a disposable Redis instance because seeding replaces the application's account, ticket, memory, and help article data.
@@ -63,6 +62,37 @@ flowchart LR
 
 The graph classifies the incoming message, then loads the account, tickets, help articles, and customer memories in parallel. Both modes use the same reply model. The assembled mode filters records and applies an approximate per-section token budget. The baseline mode includes more records and the full account object. Both include up to six recent conversation turns.
 
+### Support graph pipeline
+
+```mermaid
+flowchart TD
+    START([START]) --> A["classify()<br/>Detect customer intent"]
+
+    A --> B["loadAccount()<br/>Customer information"]
+    A --> C["loadTickets()<br/>Previous support tickets"]
+    A --> D["loadMemory()<br/>Long-term memory"]
+    A --> E["retrieveArticles()<br/>Semantic search / RAG"]
+
+    B --> F["assemble()<br/>Filter, organize and optimize context"]
+    C --> F
+    D --> F
+    E --> F
+
+    F --> G["generate()<br/>Context + Chat History + Question"]
+    G --> H["LLM Response + Token Usage"]
+    H --> END([END])
+
+    style A fill:#EDE9FE,stroke:#8B5CF6,color:#333
+    style F fill:#DCFCE7,stroke:#16A34A,color:#333
+    style G fill:#DBEAFE,stroke:#2563EB,color:#333
+```
+
+1. **`classify()`** detects the customer's intent (billing, technical, account, shipping, or general) so later steps can prioritize the most relevant context.
+2. **`loadAccount()`**, **`loadTickets()`**, **`loadMemory()`**, and **`retrieveArticles()`** run in parallel. They fetch the customer account, recent support tickets, long-term memory notes, and semantically similar help articles via vector search.
+3. **`assemble()`** filters and orders the retrieved data, then fits it into the configured per-section token budgets to build the final context prompt.
+4. **`generate()`** combines the assembled context, recent chat history, and the customer's question, then calls the reply model.
+5. The graph returns the **LLM response** together with token usage and latency metrics for the workspace.
+
 ## Evaluate answers
 
 With the seeded API running, run `npm run eval` from `backend/`. The runner sends the same 12 questions to both modes using fresh sessions and saves the replies, metrics, and grading criteria in `backend/eval/results/`.
@@ -71,12 +101,12 @@ Open **Evaluation** in the UI and import the report. Grade both replies against 
 
 ## Project guides
 
-| Guide | Covers |
-| --- | --- |
-| [Frontend](frontend/README.md) | Start the workspace, use chat and Evaluation, and check the frontend build. |
-| [Backend](backend/README.md) | Configure local services, seed data, run the API, and inspect routes and metrics. |
-| [Evaluation](backend/eval/README.md) | Run the benchmark, grade answers, and interpret the results. |
-| [Security](SECURITY.md) | Report a vulnerability privately and understand the local development boundary. |
+| Guide                                | Covers                                                                            |
+| ------------------------------------ | --------------------------------------------------------------------------------- |
+| [Frontend](frontend/README.md)       | Start the workspace, use chat and Evaluation, and check the frontend build.       |
+| [Backend](backend/README.md)         | Configure local services, seed data, run the API, and inspect routes and metrics. |
+| [Evaluation](backend/eval/README.md) | Run the benchmark, grade answers, and interpret the results.                      |
+| [Security](SECURITY.md)              | Report a vulnerability privately and understand the local development boundary.   |
 
 ## Contributing
 
